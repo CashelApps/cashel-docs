@@ -10,7 +10,7 @@
       "name": "cashel-studio",
       "source": "./plugins/cashel-studio",
       "description": "Find out what can be changed by hand in an existing game, connect to Cashel Studio or build with its tools. Includes the read-only docs tool.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development",
       "homepage": "https://docs.cashel.io"
     }

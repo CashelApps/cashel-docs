@@ -25,7 +25,7 @@ Cashel Studio has no public download yet. This table describes the build in test
 | Cashel Engine, or Godot 4.5 or newer | Change objects, animations, numbers and code by hand. Play it, test it and undo. | In Cashel Engine, paint 2D tiles and move menus and buttons by hand. |
 | three.js or Babylon.js, set up with Vite or started in the Studio | Change numbers, sounds and code by hand. In three.js, also move simple objects and change saved animations. Play it, test it and undo. | Open projects that are set up in other ways. |
 | Bevy 0.19 or 0.20 | Change code by hand. Play it, test it and undo. | Sliders for numbers such as speed and health. |
-| C++ with Make or CMake, Python with a `main.py`, LÖVE, Rust, Go, C#, Swift or Zig | Build it, play it and undo. The builder needs that language's own tools installed. | Change code, pictures, sounds and models by hand, with the same sliders. |
+| C++ with Make or CMake, Python with a `main.py`, LÖVE, Rust, Go, C#, Swift or Zig | Build it, play it and undo. The builder needs that language's own tools on the computer. | Change code, pictures, sounds and models by hand, with the same sliders. |
 | One web page with all of its files beside it | Play it. | Change it by hand and undo. |
 | Phaser, PixiJS or KAPLAY set up with Vite, or a page that loads its library from the internet | Nothing yet. | Open it, play it and change it by hand. |
 | [An engine of the builder’s own](https://docs.cashel.io/studio/engines/connect/) | The builder or their agent can write a connection. Its tools determine what the builder can change. | — |

@@ -21,7 +21,7 @@
     },
     {
       "game": "C++ with Make or CMake, Python with a `main.py`, LÖVE, Rust, Go, C#, Swift or Zig",
-      "works": "Build it, play it and undo. You need that language's own tools installed.",
+      "works": "Build it, play it and undo. You need that language's own tools on the computer.",
       "planned": "Change code, pictures, sounds and models by hand, with the same sliders.",
       "start": "**A local game.** Choose **Open folder → Choose local folder**. Check the program and build step before approving either. After a change, run a Python game again. For C++, C#, Go or Rust, choose **Rebuild and play**."
     },

@@ -7,16 +7,9 @@ It adds two things:
 - **The `cashel-studio` skill.** It explains [what a builder can change by hand in an existing game](https://docs.cashel.io/studio/your-ai/existing-game/), how to connect an AI app to Cashel Studio and how to build a game with the Studio's tools.
 - **The Cashel docs tool (`cashel-docs`).** This is a read-only MCP server at `https://docs.cashel.io/mcp` that searches and reads the Cashel Engine docs and the Cashel Studio docs. It needs no account or key, and it can't reach the Studio or a game.
 
+How to add the plugin to your agent is on [its docs page](https://docs.cashel.io/studio/your-ai/plugin/).
+
 Cashel Studio is still in build and isn't out yet. It is being built for Mac and Windows, with Linux later. To hear when it opens, join the waitlist at https://cashel.io/waitlist/.
-
-## Install
-
-In Claude Code:
-
-```sh
-claude plugin marketplace add CashelApps/cashel-docs
-claude plugin install cashel-studio@cashel-plugins
-```
 
 ## Privacy
 

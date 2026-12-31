@@ -14,7 +14,7 @@ Cashel Studio is coming to Mac and Windows, with Linux later. [Join the waitlist
 Cashel changes often, so read the current docs instead of relying on what you remember.
 
 - The docs are at https://docs.cashel.io, in two sets: Cashel Engine at https://docs.cashel.io/engine/ and Cashel Studio at https://docs.cashel.io/studio/. Every page has a Markdown copy. https://docs.cashel.io/engine/llms.txt and https://docs.cashel.io/studio/llms.txt list them all.
-- The docs tool is a read-only MCP server at `https://docs.cashel.io/mcp`. It needs no account and no key. This plugin adds it as `cashel-docs`. To add it to Claude Code by hand: `claude mcp add --transport http cashel-docs https://docs.cashel.io/mcp`
+- The docs tool is a read-only MCP server at `https://docs.cashel.io/mcp`. It needs no account and no key. This plugin adds it as `cashel-docs`. [How to add it to another app](https://docs.cashel.io/studio/your-ai/docs-tool/) is in the docs.
 - Use `find_api` for an exact name, such as `game.time` or `list_games`. Use `search_docs` for anything else, then `read_doc` with a page's slug to read the whole page.
 
 The docs tool only reads the docs. It can't reach the Studio or a game.
@@ -32,7 +32,7 @@ Cashel Studio has no public download yet. This table describes the build in test
 | Cashel Engine, or Godot 4.5 or newer | Change objects, animations, numbers and code by hand. Play it, test it and undo. | In Cashel Engine, paint 2D tiles and move menus and buttons by hand. |
 | three.js or Babylon.js, set up with Vite or started in the Studio | Change numbers, sounds and code by hand. In three.js, also move simple objects and change saved animations. Play it, test it and undo. | Open projects that are set up in other ways. |
 | Bevy 0.19 or 0.20 | Change code by hand. Play it, test it and undo. | Sliders for numbers such as speed and health. |
-| C++ with Make or CMake, Python with a `main.py`, LÖVE, Rust, Go, C#, Swift or Zig | Build it, play it and undo. The builder needs that language's own tools installed. | Change code, pictures, sounds and models by hand, with the same sliders. |
+| C++ with Make or CMake, Python with a `main.py`, LÖVE, Rust, Go, C#, Swift or Zig | Build it, play it and undo. The builder needs that language's own tools on the computer. | Change code, pictures, sounds and models by hand, with the same sliders. |
 | One web page with all of its files beside it | Play it. | Change it by hand and undo. |
 | Phaser, PixiJS or KAPLAY set up with Vite, or a page that loads its library from the internet | Nothing yet. | Open it, play it and change it by hand. |
 | [An engine of the builder’s own](https://docs.cashel.io/studio/engines/connect/) | The builder or their agent can write a connection. Its tools determine what the builder can change. | — |
@@ -51,14 +51,14 @@ Find out what the builder wants to change and how the game runs. If the project 
 
 Give things names the builder recognises. Keep the numbers, colours and words they may want to change together. Give each a label and, for amounts, a useful range. For example, a comment beside a speed setting could say `feel 1 50 Running speed`. That note helps with the next edit. It does not create a slider. Keep pictures and sounds as separate files.
 
-Where **Agent connection** is available, the builder can choose **Connect agent**. Keep the private code out of chat and project files. Opening a folder gives no permission to run a program or change agent settings.
+Where **Agent connection** is available, the builder can choose **Connect agent**. Keep the private code out of chat and project files. Opening a folder gives no permission to run a program or change how the agent is set up.
 
 ## Connect to Cashel Studio
 
 For the Studio's own tools, the builder connects an AI app on the same computer through the Model Context Protocol (MCP). Only offer this setup when the builder asks for those tools.
 
 1. Open the Studio's Settings, then External apps.
-2. Press Connect beside the app: Claude (the desktop app), Claude Code, Codex, Cursor or LM Studio. For any other MCP app, choose Another app and copy the `mcpServers` setup it shows.
+2. Press Connect beside the app: Claude (the desktop app), Claude Code, Codex, Cursor or LM Studio. For any other MCP app, choose Another app and copy the setup it shows.
 3. The first press shows what it will run or write. The second press is the yes.
 
 Check the connection with a first message:
