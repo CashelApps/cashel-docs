@@ -1,7 +1,7 @@
 {
   "name": "cashel-studio",
   "displayName": "Cashel Studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Find out what can be changed by hand in an existing game, connect to Cashel Studio or build with its tools. Includes the read-only docs tool.",
   "author": {
     "name": "Cashel",
