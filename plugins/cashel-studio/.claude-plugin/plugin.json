@@ -21,10 +21,5 @@
   "documentationUrl": "https://docs.cashel.io/studio/your-ai/plugin/",
   "supportUrl": "https://github.com/CashelApps/cashel-docs/issues",
   "privacyPolicyUrl": "https://cashel.io/legal/privacy/",
-  "termsOfServiceUrl": "https://cashel.io/legal/terms/",
-  "network": {
-    "hosts": [
-      "docs.cashel.io"
-    ]
-  }
+  "termsOfServiceUrl": "https://cashel.io/legal/terms/"
 }
