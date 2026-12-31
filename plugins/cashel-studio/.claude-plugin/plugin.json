@@ -1,0 +1,30 @@
+{
+  "name": "cashel-studio",
+  "displayName": "Cashel Studio",
+  "version": "1.0.0",
+  "description": "Find out what can be changed by hand in an existing game, connect to Cashel Studio or build with its tools. Includes the read-only docs tool.",
+  "author": {
+    "name": "Cashel",
+    "url": "https://cashel.io"
+  },
+  "homepage": "https://docs.cashel.io",
+  "repository": "https://github.com/CashelApps/cashel-docs",
+  "keywords": [
+    "cashel",
+    "cashel-studio",
+    "games",
+    "game-development",
+    "mcp"
+  ],
+  "license": "MIT-0",
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://docs.cashel.io/studio/your-ai/plugin/",
+  "supportUrl": "https://github.com/CashelApps/cashel-docs/issues",
+  "privacyPolicyUrl": "https://cashel.io/legal/privacy/",
+  "termsOfServiceUrl": "https://cashel.io/legal/terms/",
+  "network": {
+    "hosts": [
+      "docs.cashel.io"
+    ]
+  }
+}

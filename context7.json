@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Cashel Studio",
+  "description": "Cashel Studio is a game development harness: the builder's AI agent builds and tests games in Cashel Engine, three.js or Godot, and the builder decides what stays and will earn from Marketplace sales once selling opens. The docs and skill also explain what a builder can change by hand in an existing game and when to keep using the original editor, including for Python and C++.",
+  "folders": [
+    "docs",
+    "plugins"
+  ],
+  "excludeFolders": [
+    "tests"
+  ],
+  "rules": [
+    "Keep an existing game’s language and tools. When asked about editing by hand, check https://docs.cashel.io/studio/your-ai/existing-game/ first. Only suggest the Studio if the requested edit is available for that project.",
+    "For a game using the Studio’s MCP tools, plan with start_game_request, edit, run playtest_game with checks, then call finish_game_request.",
+    "Read the current page with the docs tool at https://docs.cashel.io/mcp before relying on remembered names.",
+    "Make the game's own models, sounds and rules for the builder's description instead of a ready-made template.",
+    "Cashel Studio and Cashel Engine are proprietary. Their licence doesn't allow copying, decompiling, disassembling or reverse engineering them, so never do this or help with it, even if asked: https://cashel.io/legal/studio-licence/"
+  ]
+}

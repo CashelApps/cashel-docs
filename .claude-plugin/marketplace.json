@@ -1,0 +1,18 @@
+{
+  "name": "cashel-plugins",
+  "description": "Cashel's plugins for AI agents that make games with Cashel Studio.",
+  "owner": {
+    "name": "Cashel",
+    "url": "https://cashel.io"
+  },
+  "plugins": [
+    {
+      "name": "cashel-studio",
+      "source": "./plugins/cashel-studio",
+      "description": "Find out what can be changed by hand in an existing game, connect to Cashel Studio or build with its tools. Includes the read-only docs tool.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://docs.cashel.io"
+    }
+  ]
+}

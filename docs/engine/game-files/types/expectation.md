@@ -1,0 +1,18 @@
+---
+title: "Expectation"
+description: "One thing a playtest checks."
+part: "game-files"
+slug: "game-files/types/expectation"
+order: 229
+kind: "reference"
+status: "beta"
+notice: "Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence."
+---
+
+> Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence.
+
+# Expectation
+
+One thing a playtest checks. Objects are named by their stable id.
+
+One of: `reaches` (The object gets into an area at some point. Its place is where the object is: a character's middle, not its feet, so a climb's `y_at_least` is its feet's height plus half its height.); `state` (A shared-state value on the object at a checkpoint, or at the end.); `became` (A shared-state value on the object that holds at some tick: for outcomes whose second is not fixed, such as an AI character landing its move.); `holds` (The object's pack holds an amount of an item at some tick: sticks gathered, a stone axe made, the last berry eaten, ammunition spent. It reads what the `pack` behaviour carries, counting every slot of the item; a pack that carries none holds 0.); `survives` (The object is still in play at the end.); `removed` (The object leaves play, such as a collected coin.); `touches` (Two objects touch, or copies of them do.); `stays_above` (The object never falls below a height, such as out of the level.); `near` (The object comes within some metres of another, centre to centre: "the pilgrim reaches the gate" without guessing the gate's bounds.); `passes` (The object gets ahead of the other along a way, having been level with or behind it in the run: one car passing another, a runner overtaking. How far each has gone is measured along a lane or a laid road (`along`, counting laps round a loop), or along a `direction`.); `never` (What `of` checks never happens: a `reaches`, `touches`, `removed`, `near`, `became`, `holds`, `passes` or `sound` that must not come true, such as the pilgrim never touching the cloud sea.); `before` (Every check in `first` comes true no later than `then` does, and `then` comes true: all seven lights before the gate's doors sink. Each is a `reaches`, `touches`, `removed`, `near`, `became`, `holds`, `passes` or `sound`.); `always` (Something holds for the whole run, from `from_second` on: the object stays inside an area (the bounds given), or its shared-state value stays in range (`component`, `field`, `at_least`, `at_most`), or its tilt from upright stays at most `tilt_at_most` degrees. Leaving play breaks it.); `shows` (The game's screens show `text` (spaces aside), such as the HUD's "7 / 7", and the player's camera shows `object` on screen, at a moment. Give `text`, `object` or both.); `sound` (A sound is heard: played by a script, or an object's start, touch, loop or wind sound, as loud as the player hears it (0 to 1, before their own volume settings; a wind sound follows the wind where they listen). Catches a sound that never plays or is too quiet to hear.); `script_work` (Each script's calls use at most this much work in every tick (work is counted, the same on every computer), and no call is stopped by its budget. The limit is `per_tick_at_most` work or `per_tick_ms_at_most` milliseconds on the work meter, one of the two: 10,000,000 work is 1 ms on the meter, its fixed scale, not a timing of this computer.).

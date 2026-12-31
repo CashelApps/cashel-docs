@@ -1,0 +1,18 @@
+---
+title: "Slides"
+description: "This guide makes sand, snow and mud that pour and slide: avalanches, sandfalls and mudslides that bury and carry things."
+part: "making-games"
+slug: "making-games/slides"
+order: 173
+kind: "guide"
+status: "beta"
+notice: "Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence."
+---
+
+> Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence.
+
+# Slides
+
+This guide makes sand, snow and mud that pour and slide: avalanches, sandfalls and mudslides that bury and carry things. Read it when ground should move.
+
+Slides: Sand, snow and mud that pour and slide are part of the game's rules too, not an effect. The world's `slides` names the painted ground types whose loose top layer can let go (`on` is snow, sand and mud as they usually are, or a list such as `snow cover 1.0, mud angle 22`), each with the `angle` it rests at, how `runny` it is once it moves, its top `speed`, how deep it lies loose (`cover`), how much it `gathers` on its way, how much of a body it must cover to bury it (`buries`), how much it `slows` and `pushes` whoever stands in it and the weight that sets it off (`trips`); read_game with `find` naming `slides` gives each one's meaning and starting value. Loose ground lies still on any slope gentler than its angle until something sets it off: an explosion, a dig (the sides of a fresh hole find their angle), a heavy enough walker or vehicle coming onto a loaded slope that hasn't slid yet, or the game's own code. `game.start_slide(x, y, z, radius)` shakes the ground loose round a place, and `game.pour_ground(x, y, z, material, amount)` pours that many cubic metres there, as sand off a ledge or a tipper emptying: the heap piles no higher than the height it is poured from, so pour from as high as it should stand, a little each tick rather than all at once. It runs downhill, gathers what it crosses once it runs fast and comes to rest as real new ground, a big one over the best part of a minute: a buried road is blocked, a filled hole is full, and what it left can be walked on and dug. Whoever stands in a flow, creatures too, is slowed and carried along, and once covered deep enough is buried and held until the ground over them is dug away or the game frees them with `game.dig_out(object)`; `game.buried(object)` says whether one is, and `game.slide_at(x, z)` gives the depth, speed and material of loose ground on the move at a place. Being buried hurts only if the game's rules say so: take health or air while `game.buried(object)` is true, and give other players a way to dig. Cars and crates are pushed and lifted, never held. Turn slides on where the person's game wants them (an avalanche above a pass, dunes that slip under a walker, a mudslide after a storm): paint the loose ground on slopes a little gentler than its angle so it waits to be set off, and keep start points and the ways people must take clear of where it runs out, or warn first. `slide_cell` is how fine a slide moves, in metres: 1 unless set, 2 to 4 for a whole mountainside (coarser, cheaper), 0.25 to 0.5 for small pours (finer). A slide costs tick time only while something moves, its powder, dust and mud puffs follow the world's `driving_effects`, and everyone online sees the same slide, as does a replay or a save. Play it before keeping it: set it off, stand in its way and dig out.

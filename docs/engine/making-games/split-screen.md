@@ -1,0 +1,26 @@
+---
+title: "Split screen"
+description: "This guide makes 2 to 4 players share one computer: a seat for each gamepad or key set, a split screen and each player's own HUD."
+part: "making-games"
+slug: "making-games/split-screen"
+order: 93
+kind: "guide"
+status: "beta"
+notice: "Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence."
+---
+
+> Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence.
+
+# Split screen
+
+This guide makes 2 to 4 players share one computer: a seat for each gamepad or key set, a split screen and each player's own HUD. Read it before making a couch or party game.
+
+Local co-op and split screen: for 2 to 4 people on one computer, set the world object's `local_players` to how many (the default 1 keeps every pad and key on player 1). Give each player their own object with `player` 1, 2, 3 or 4, and bind each input once for every way it can be pressed: `key:` is the keyboard's first key set (the mouse goes with it), `key2:`, `key3:` and `key4:` are further sets of keys on the same keyboard, and `pad:` is every pad, such as `input jump "Jump" key:w key2:arrow_up pad:south`. A key belongs to one set only. Each device is one person's and takes a player with its first press: a key set the player of its own number if nobody has it (so the `key2:` keys are player 2), a pad the lowest player nobody on this computer plays. A pad that is unplugged gives its player back, and a device past `local_players` drives nothing. Player 1 is always the person at the computer; a saved AI character on player 2, 3 or 4 plays that seat until a person takes it, stands aside while they hold it and plays again when they leave, so a game can fill its empty seats with AI.
+
+Every way a game is played splits by itself, in the Studio, in its own window and in a browser: one part for each player seated, each drawn through that player's own camera with their own screens over it, so `{@me...}` HUD values and any menu they open are their own. Give each player a camera of their own (the `camera` guide; in 2D put `camera` on each player's own object) or they all see the game's one camera. The world's `split_screen` says how two share the window: `auto` (side by side in a 16:9 or wider window, one above the other in a narrower one), `side_by_side`, `stacked`, or `off` for one shared picture, as a one-screen brawler or party game wants. Three or four have a quarter each. One player alone has the whole window until another joins. A start, pause or game-over screen one player opens holds the world for everyone, and one player's restart starts everyone again. In one shared picture (`off`) the picture, its HUD and its menus are the lowest seated player's, and every player's menu keys work them. The mouse is the first key set's player's, and the first seated player's until that set sits down. The sound is heard from the first seated player's camera, and talking to AI characters is player 1's.
+
+Two people on one keyboard, as in a browser or on a laptop, press keys together that many keyboards can't all hear: many register only a few keys at once, and some miss a key in certain groups. Keep the sets on opposite sides, such as `key:` on W A S D with Q, E, Space and Left Shift, and `key2:` on the arrows with Right Shift, Enter and `/`, or on I J K L with U and O, and need no more than three keys held at once by one player. In the browser leave out Ctrl, Alt, Cmd and Tab, which the browser keeps (Ctrl+W closes the tab), and offer pads beside the keys.
+
+Every part is a whole picture, so each player who joins costs more of each frame: build the HUD to fit a half or a quarter of the window, and measure the frame rate with as many players as the game allows. Check each player's view with take_game_screenshot's `player` or a playtest's `pictures_player`; a playtest's players are players 1 and up, whatever device a person would hold. Local players are ordinary players to the game: scripts, replays and rollback see no difference.
+
+Online, everyone at one computer can play too, beside people on other computers (the `online play` guide has the Host and Join screen). Whoever is first at the controls joins for the computer. Each of the others asks for a seat with their first press and gets their own part of the window, camera, HUD and menus when it comes, usually at once; the seat is the first one free, so a second person here may be player 5 in the game. Give the game an object for every player it should hold, such as `player` 1 to 8 for four computers with two people each, and set `online_players` to the same number, as it counts people and not computers. When someone here gets no seat, or loses theirs, game.online_notice on their screens says why for a few seconds. `leave_game()` on another person's own screen gets only them up, and their seat's AI character plays on; on the first person's it leaves for everyone at the computer. Each types to AI characters as the player they are, and voice chat is the first person's.

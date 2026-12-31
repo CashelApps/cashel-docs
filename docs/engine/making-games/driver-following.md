@@ -1,0 +1,26 @@
+---
+title: "Driver following"
+description: "This guide makes AI drivers follow a leader: convoys, escorts, tails a few cars back, processions and team-mates who keep together through the lights."
+part: "making-games"
+slug: "making-games/driver-following"
+order: 130
+kind: "guide"
+status: "beta"
+notice: "Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence."
+---
+
+> Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence.
+
+# Driver following
+
+This guide makes AI drivers follow a leader: convoys, escorts, tails a few cars back, processions and team-mates who keep together through the lights. Read it when cars should travel as a group.
+
+Driver following: an AI driver (`driver` `traffic`) follows a leader with `driver_follow` on its car naming it: another car (the player's too), a character (followed in whatever they ride) or anything else in play. It keeps its place by the leader and goes the leader's way along the roads, moving across after it where the leader changes lanes and off the roads after a leader gone off them, while it drives by its own `driver_style`'s rules: its speed limits, its lights and its giving way. Never script a follower by setting its `destination` to its leader every tick: following keeps its place, shares places with the others and never passes, the same in every replay.
+
+Its place (`driver_follow_place`): `behind` (unless set) keeps behind it at `driver_follow_gap` seconds (its own `driver_gap` unless set) or `driver_follow_distance` metres, never closer than it could stop if the car in front stopped hard; `beside` keeps level with it on the side it is nearer, `left` and `right` on that side, on the lane alongside running its way or beside it in a lane wide enough for two, and falls in behind where there is neither; `back` is a tail, a few cars back (`driver_follow_cars`, 3 unless set): about as far back as that many cars would take, never nearer, so cars coming in between fill that room. Several cars following one leader share the places round it by where each already is: those asking to be beside take its sides, the nearest first, and the rest line up behind it, nearest first, each keeping behind the one before, so a convoy keeps a line and an escort a box; none passes the car it keeps behind or lets a car in between.
+
+Keeping together: cut off by a red light or a car pushing in, well behind its place, a follower stops as its style says and then catches up, `driver_follow_catch_up` (0 to 0.5, 0.1 unless set) faster than its own pace, while a leader an AI drives eases off to let it catch up; a tail is never waited for. `driver_follow_lights` `keep` keeps it with its leader through amber and red while it is near its place, as a police escort or a motorcade does; `stop`, unless set, stops for them. It gives up once the leader is further than `driver_follow_give_up` (300 m unless set) and drives on as its own settings say (to its `driver_destination`, or roaming) until the leader comes back well within it. A chase comes first: a car that chases follows no one meanwhile.
+
+The game's rules: declare a `driver` state with `follow` (a whole number: the leader's handle plus one, 0 for `driver_follow`), `follow_place` (a choice of `behind`, `beside`, `left`, `right`, `back` and `none`, which stops it following), `follow_lights` (a choice of `stop` and `keep`) and `following` (yes or no, which the engine sets while it follows), give it to the cars and set them from a script; its numbers `follow_gap`, `follow_distance`, `follow_cars`, `follow_give_up` and `follow_catch_up` take the settings' places too. Every other field the same state declares drives the cars carrying it too: a `style` field sets their style to the value it holds, so when the state has one, start each follower's at its own `driver_style`. In a `driver_job`, a `follow` step follows its `job_to` (else the car's `driver_follow`), keeping the place its `job_place` names (else the car's), and ends once it gives up (`job_reach` metres, else `driver_follow_give_up`), after `job_seconds`, or at once when its leader isn't in play.
+
+Worked examples. A convoy: three lorries, each with `driver_follow` the lead lorry and `driver_follow_distance` 8, the lead with a `driver_destination`; at a red light the lead eases off until the rest are through. A presidential motorcade: the limousine drives to its destination, two police bikes `beside` it with `driver_follow_lights` `keep`, two cars `behind` it, and a police car ahead of it with its own route. A tail: an unmarked car with `driver_follow` the player's car, `driver_follow_place` `back` and `driver_follow_cars` 2, `driver_style` `calm`, and a script watching its `following` to say when the player has shaken it off. A family day out: the family's cars following the parents' car to the beach, `driver_style` `calm`. A wingman: an AI team-mate `beside` the player's car, `driver_style` `racing`, that follows as long as the player is within reach.

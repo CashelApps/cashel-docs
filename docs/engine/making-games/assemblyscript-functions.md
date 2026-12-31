@@ -1,0 +1,458 @@
+---
+title: "AssemblyScript functions"
+description: "This guide lists the game calls an AssemblyScript script makes, beside their Luau names."
+part: "making-games"
+slug: "making-games/assemblyscript-functions"
+order: 23
+kind: "guide"
+status: "beta"
+notice: "Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence."
+---
+
+> Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence.
+
+# AssemblyScript functions
+
+This guide lists the game calls an AssemblyScript script makes, beside their Luau names. Read it with the assemblyscript guide when writing a script in AssemblyScript.
+
+## Functions
+
+Each is `game.` and its name, called the same way in Luau unless Luau's call follows it.
+
+- `tick(): f64`
+- `tick_rate(): i32`
+- `ticks(seconds: f64): i32`
+- `time(): f64`
+- `ending(): Ending | null`
+- `set_time_scale(scale: f64, seconds: f64 = NaN): void`
+- `time_scale(): f64`
+- `keep_moments(count: i32, seconds: f64): void`
+- `moments(): Moments`
+- `rewind(moment: i32): void`
+- `play_on(): void`
+- `random(low: i32 = i32.MIN_VALUE, high: i32 = i32.MIN_VALUE): f64`
+- `log(text: string): void`; Luau `log(...)`
+- `exists(object: u32): bool`
+- `kind(object: u32): string | null`
+- `player(object: u32): i32`
+- `has(object: u32, component: string): bool`
+- `number(object: u32, field: string): f64`; Luau `get(object, field) -> value, y?`
+- `flag(object: u32, field: string): bool`; Luau `get(object, field) -> value, y?`
+- `text(object: u32, field: string): string`; Luau `get(object, field) -> value, y?`
+- `vector(object: u32, field: string): Vec2`; Luau `get(object, field) -> value, y?`
+- `set_number(object: u32, field: string, value: f64): void`; Luau `set(object, field, value, y?)`
+- `set_flag(object: u32, field: string, value: bool): void`; Luau `set(object, field, value, y?)`
+- `set_text(object: u32, field: string, value: string): void`; Luau `set(object, field, value, y?)`
+- `set_vector(object: u32, field: string, x: f64, y: f64): void`; Luau `set(object, field, value, y?)`
+- `vector3(object: u32, field: string): Vec3`; Luau `get_value(object, field) -> value, b?, c?, d?`
+- `field_colour(object: u32, field: string): FieldColour`; Luau `get_value(object, field) -> value, b?, c?, d?`
+- `field_object(object: u32, field: string): u32`; Luau `get_value(object, field) -> value, b?, c?, d?`
+- `set_vector3(object: u32, field: string, x: f64, y: f64, z: f64): void`; Luau `set_value(object, field, value, b?, c?, d?)`
+- `set_field_colour(object: u32, field: string, red: f64, green: f64, blue: f64, opacity: f64 = NaN): void`; Luau `set_value(object, field, value, b?, c?, d?)`
+- `set_field_object(object: u32, field: string, target: f64 = NaN): void`; Luau `set_value(object, field, value, b?, c?, d?)`
+- `pack_count(object: u32, item: string): i32`
+- `pack_give(object: u32, item: string, count: i32): bool`
+- `pack_take(object: u32, item: string, count: i32): bool`
+- `pack_item(object: u32, slot: i32): PackItem`
+- `pack_number(object: u32, slot: i32, name: string): i32`
+- `pack_set_number(object: u32, slot: i32, name: string, value: i32): bool`
+- `pack_move(object: u32, slot: i32, to: u32, to_slot: i32): bool`
+- `hold(holder: u32, thing: u32 = NONE, place: string | null = null): void`
+- `hold_kind(holder: u32, kind: string, place: string | null = null): void`
+- `in_hand(holder: u32, hand: string | null = null): u32`
+- `carried(holder: u32): u32[]`
+- `starter_tools(player: i32 = i32.MIN_VALUE): string[]`
+- `give_starter_gear(player: i32, tool: string, from: u32 = NONE): void`
+- `take_starter_gear(player: i32, tool: string | null = null): void`
+- `position(object: u32): Vec2`
+- `set_position(object: u32, x: f64, y: f64): void`
+- `velocity(object: u32): Vec2`
+- `set_velocity(object: u32, x: f64, y: f64): void`
+- `spawn(kind: string, x: f64, y: f64): f64`
+- `despawn(object: u32): void`
+- `nearby(x: f64, y: f64, radius: f64, component: string | null = null): u32[]`
+- `objects(component: string | null = null): u32[]`
+- `first_object(component: string | null = null): u32`
+- `find(kind: string): u32`
+- `find_all(kind: string): u32[]`
+- `children(object: u32, all: bool = false): u32[]`
+- `parent(object: u32): u32`
+- `keep(key: string, value: string | null = null): void`
+- `kept(key: string): string | null`
+- `restart(): void`
+- `set_slow_motion(scale: f64): void`
+- `save_world(slot: string): void`
+- `load_world(slot: string): void`
+- `remove_world_save(slot: string): void`
+- `emit(name: string, target: u32 = NONE): void`
+- `emit_with(name: string, data: string, target: u32 = NONE): void`
+- `event_data(): string | null`
+- `event_hit(): EventHit | null`
+- `event_shot(): EventShot | null`
+- `touch_hit(): TouchHit | null`
+- `call_tool(connector: string, tool: string, arguments: string | null = null, tag: string | null = null, wait: f64 = NaN): bool`
+- `tool_result(): string | null`
+- `tool_error(): string | null`
+- `compute_probes(compute: string, probes: f64[]): f64`
+- `compute_reading(compute: string): ComputeReading | null`
+- `compute_error(compute: string): string | null`
+- `live_input(name: string): f64`
+- `live_input_state(input: string): string`
+- `play(sound: string, volume: f64 = NaN): void`
+- `sound(name: string, object: u32 = NONE): Sound | null`
+- `set_sound(name: string, op: i32, object: u32 = NONE, x: f64 = NaN, y: f64 = NaN, sound: string | null = null): void`
+- `sounds(object: u32 = NONE): Sounds`
+- `set_sound_input(name: string, input: string, value: f64, object: u32 = NONE): void`
+- `sound_input(name: string, input: string, object: u32 = NONE): f64`
+- `held(object: u32, action: string): bool`
+- `pressed(object: u32, action: string): bool`
+- `released(object: u32, action: string): bool`
+- `action_value(object: u32, action: string): f64`
+- `stick(object: u32): Vec2`
+- `look(object: u32): Look`
+- `start_timer(object: u32, field: string, ticks: i32): void`
+- `timer_left(object: u32, field: string): i32`
+- `timer_done(object: u32, field: string): bool`
+
+### 3D movement, copies and rays
+
+- `position_xyz(object: u32): Vec3`
+- `set_position_xyz(object: u32, x: f64, y: f64, z: f64): void`
+- `velocity_xyz(object: u32): Vec3`
+- `set_velocity_xyz(object: u32, x: f64, y: f64, z: f64): void`
+- `rotation(object: u32): Quat`
+- `set_rotation(object: u32, x: f64, y: f64, z: f64, w: f64): void`
+- `world_position_xyz(object: u32): Vec3`
+- `world_rotation(object: u32): Quat`
+- `set_world_position_xyz(object: u32, x: f64, y: f64, z: f64): void`
+- `set_world_rotation(object: u32, x: f64, y: f64, z: f64, w: f64): void`
+- `find_path(x: f64, y: f64, z: f64, tx: f64, ty: f64, tz: f64, radius: f64 = NaN): FindPath`
+- `find_path_with(x: f64, y: f64, z: f64, tx: f64, ty: f64, tz: f64, costs: string, radius: f64 = NaN): FindPath`
+- `find_path_for(x: f64, y: f64, z: f64, tx: f64, ty: f64, tz: f64, walker: string, costs: string | null = null): FindPathFor`
+- `spawn_xyz(kind: string, x: f64, y: f64, z: f64, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): f64`
+- `set_copy_number(copy: f64, field: string, value: f64): void`; Luau `set_copy(copy, field, value, y?)`
+- `set_copy_flag(copy: f64, field: string, value: bool): void`; Luau `set_copy(copy, field, value, y?)`
+- `set_copy_text(copy: f64, field: string, value: string): void`; Luau `set_copy(copy, field, value, y?)`
+- `set_copy_vector(copy: f64, field: string, x: f64, y: f64): void`; Luau `set_copy(copy, field, value, y?)`
+- `set_copy_vector3(copy: f64, field: string, x: f64, y: f64, z: f64): void`; Luau `set_copy_value(copy, field, value, b?, c?, d?)`
+- `set_copy_field_colour(copy: f64, field: string, red: f64, green: f64, blue: f64, opacity: f64 = NaN): void`; Luau `set_copy_value(copy, field, value, b?, c?, d?)`
+- `set_copy_field_object(copy: f64, field: string, target: f64 = NaN): void`; Luau `set_copy_value(copy, field, value, b?, c?, d?)`
+- `set_copy_colour(copy: f64, red: f64, green: f64, blue: f64, transparency: f64 = NaN): void`
+- `set_copy_transparency(copy: f64, transparency: f64): void`
+- `set_copy_size(copy: f64, x: f64, y: f64, z: f64 = NaN): void`
+- `kind_carries(kind: string, field: string): bool`
+- `plain_kind(shape: string): string | null`
+- `nearby_xyz(x: f64, y: f64, z: f64, radius: f64, component: string | null = null): u32[]`
+- `cast_ray(x: f64, y: f64, z: f64, dx: f64, dy: f64, dz: f64, filter: u32[] | null = null, only: bool = false): CastRay | null`
+- `cast_ray_water(x: f64, y: f64, z: f64, dx: f64, dy: f64, dz: f64, filter: u32[] | null = null, only: bool = false): CastRay | null`
+
+### Tweens, animation and bones
+
+- `tween(object: u32, property: string, ticks: i32, style: string, direction: string, delay: i32, repeats: i32, reverses: bool, x: f64, y: f64 = NaN, z: f64 = NaN, w: f64 = NaN): void`
+- `tween_stop(object: u32, property: string, pause: bool = false): void`
+- `tween_wind(ticks: i32, style: string, direction: string, delay: i32, repeats: i32, reverses: bool, x: f64, y: f64, z: f64): void`
+- `tween_wind_stop(pause: bool = false): void`
+- `tween_lighting(setting: string, ticks: i32, style: string, direction: string, delay: i32, repeats: i32, reverses: bool, value: f64, green: f64 = NaN, blue: f64 = NaN): void`
+- `tween_lighting_stop(setting: string, pause: bool = false): void`
+- `clear_lighting(setting: string): void`
+- `play_animation(object: u32, name: string): void`
+- `animate(object: u32, name: string, op: i32, x: f64 = NaN, y: f64 = NaN): void`
+- `animate_additive(object: u32, name: string, on: bool): void`
+- `track(object: u32, name: string): Track | null`
+- `tracks(object: u32): string[]`
+- `bone_count(object: u32): i32`
+- `bone<T>(object: u32, bone: T): Bone | null`
+- `set_bone(object: u32, place: i32, x: f64, y: f64, z: f64, qx: f64, qy: f64, qz: f64, qw: f64): void`
+- `ik(object: u32, slot: i32, which: string | null = null): Ik | null`
+- `set_ik(object: u32, slot: i32, type: string | null = null, chain_root: string | null = null, end_effector: string | null = null, weight: f64 = NaN, smooth_time: f64 = NaN, enabled: bool = false, priority: i32 = i32.MIN_VALUE): void`
+- `set_ik_goal(object: u32, slot: i32, which: string, target: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): void`
+- `set_ik_bone_goal(object: u32, slot: i32, which: string, bone: string, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): void`
+
+### Looks, saves, wind and lighting
+
+- `colour(object: u32): Colour`
+- `set_colour(object: u32, red: f64, green: f64, blue: f64, transparency: f64 = NaN): void`
+- `size(object: u32): Vec3`
+- `set_size(object: u32, x: f64, y: f64, z: f64 = NaN): void`
+- `light(object: u32): Light | null`
+- `set_light(object: u32, red: f64, green: f64, blue: f64, brightness: f64 = NaN): void`
+- `highlight(object: u32): Highlight | null`
+- `set_highlight(object: u32, on: bool, fill_red: f64, fill_green: f64, fill_blue: f64, fill_transparency: f64, outline_red: f64, outline_green: f64, outline_blue: f64, outline_transparency: f64, occluded: bool): void`
+- `fidelity(object: u32): string`
+- `set_fidelity(object: u32, choice: string): void`
+- `set_springs(object: u32, on: bool): void`
+- `set_spring_scale(object: u32, setting: string, scale: f64 = NaN): void`
+- `set_glow(object: u32, strength: f64 = NaN, red: f64 = NaN, green: f64 = NaN, blue: f64 = NaN): void`
+- `set_tint(object: u32, red: f64 = NaN, green: f64 = NaN, blue: f64 = NaN): void`
+- `tint(object: u32): Tint`
+- `set_material_colour(object: u32, material: string, red: f64 = NaN, green: f64 = NaN, blue: f64 = NaN): void`
+- `set_shader_parameter(object: u32, name: string, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, w: f64 = NaN): void`
+- `set_screen_shader_parameter(name: string, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, w: f64 = NaN): void`
+- `set_look_area(object: u32, setting: string, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN): void`
+- `apply_description(object: u32, description: string | null = null): void`
+- `applied_description(object: u32): string | null`
+- `character_description(id: string): string | null`
+- `emitter(object: u32): Emitter | null`
+- `set_emitter(object: u32, on: bool, rate: f64): void`
+- `emit_particles(object: u32, count: i32): bool`
+- `save_get(store: string, key: string): string | null`
+- `save_set(store: string, key: string, value: string): void`
+- `save_remove(store: string, key: string): string | null`
+- `wind(): Vec3`
+- `set_wind(x: f64, y: f64, z: f64): void`
+- `wind_at(x: f64, y: f64, z: f64): Vec3`
+- `lighting(setting: string): Lighting`
+- `set_lighting(setting: string, value: f64, green: f64 = NaN, blue: f64 = NaN): void`
+- `water(object: u32): Water | null`
+- `set_water(object: u32, red: f64, green: f64, blue: f64, transparency: f64, wave_size: f64, wave_speed: f64, foam: f64 = NaN, foam_depth: f64 = NaN, spray: f64 = NaN, foam_life: f64 = NaN): void`
+- `water_at(x: f64, y: f64, z: f64): WaterAt | null`
+
+### Streaming, breaking, pointers and seats
+
+- `grow_branches(settings: string): GrowBranches`
+- `set_streaming(setting: string, value: f64 = NaN): void`; Luau `set_streaming(name, value?)`
+- `set_streaming_text(setting: string, value: string | null = null): void`; Luau `set_streaming(name, value?)`
+- `set_streaming_flag(setting: string, value: bool): void`; Luau `set_streaming(name, value?)`
+- `set_stream_priority(object: u32, priority: string | null = null): void`
+- `region(): string | null`
+- `region_of(object: u32): RegionOf | null`
+- `region_middle(region: string): Vec3 | null`
+- `region_turn(region: string): Vec3 | null`
+- `region_reach(region: string): Vec3 | null`
+- `cross(region: string, object: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN): void`
+- `crossing_refused(): string | null`
+- `cross_group(object: u32 = NONE): CrossGroup`
+- `region_away(region: string): f64`
+- `region_back(): f64`
+- `make_region(name: string, x: f64, y: f64, z: f64, like: string | null = null, reach_x: f64 = NaN, reach_y: f64 = NaN, reach_z: f64 = NaN, turn_x: f64 = NaN, turn_y: f64 = NaN, turn_z: f64 = NaN): void`
+- `scene(): string | null`
+- `scenes(kind: string | null = null): string[]`
+- `scene_name(scene: string | null = null): string | null`
+- `load_scene(scene: string, carry: string | null = null): void`
+- `preload_scene(scene: string): void`
+- `scene_from(): string | null`
+- `scene_to(): string | null`
+- `scene_carry(): string | null`
+- `data(asset: string, field: string | null = null, kind: string | null = null): string | null`
+- `data_list(kind: string | null = null, from: f64 = NaN): string[]`
+- `data_name(asset: string, kind: string | null = null): string`
+- `warm_place(x: f64, y: f64, z: f64, metres: f64, seconds: f64 = NaN, player: i32 = i32.MIN_VALUE): void`
+- `break_at(object: u32, x: f64, y: f64, z: f64, push_x: f64, push_y: f64, push_z: f64): bool`
+- `explode(x: f64, y: f64, z: f64, radius: f64, pressure: f64): i32`
+- `broken_from(object: u32): u32`
+- `pieces(object: u32): u32[]`
+- `clear_debris(x0: f64 = NaN, y0: f64 = NaN, z0: f64 = NaN, x1: f64 = NaN, y1: f64 = NaN, z1: f64 = NaN): void`
+- `pointer(player: i32): Pointer`
+- `pick(player: i32): Pick | null`
+- `pointers_changed(): i32`
+- `sit(rider: u32, seat: u32): bool`
+- `leave(rider: u32): bool`
+- `seat_of(object: u32): u32`
+- `rider_of(seat: u32): u32`
+- `seat_kind(object: u32): string | null`
+- `drive(vehicle: u32, throttle: f64 = NaN, steer: f64 = NaN, brake: f64 = NaN, handbrake: bool = false, gear: i32 = i32.MIN_VALUE, clutch: f64 = NaN, boost: bool = false, dive: f64 = NaN): void`
+- `terrain_sculpt(stroke: string): i32`
+
+### Terrain and grass
+
+- `fill_block(x: f64, y: f64, z: f64, size_x: f64, size_y: f64, size_z: f64, material: string, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): i32`
+- `fill_ball(x: f64, y: f64, z: f64, radius: f64, material: string): i32`
+- `fill_cylinder(x: f64, y: f64, z: f64, height: f64, radius: f64, material: string, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): i32`
+- `fill_wedge(x: f64, y: f64, z: f64, size_x: f64, size_y: f64, size_z: f64, material: string, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): i32`
+- `dig_block(x: f64, y: f64, z: f64, size_x: f64, size_y: f64, size_z: f64, force: f64 = NaN, pieces: bool = false, piece_size: f64 = NaN, collectable: bool = false, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): DigBlock`
+- `dig_ball(x: f64, y: f64, z: f64, radius: f64, force: f64 = NaN, pieces: bool = false, piece_size: f64 = NaN, collectable: bool = false): DigBlock`
+- `dig_cylinder(x: f64, y: f64, z: f64, height: f64, radius: f64, force: f64 = NaN, pieces: bool = false, piece_size: f64 = NaN, collectable: bool = false, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): DigBlock`
+- `dig_wedge(x: f64, y: f64, z: f64, size_x: f64, size_y: f64, size_z: f64, force: f64 = NaN, pieces: bool = false, piece_size: f64 = NaN, collectable: bool = false, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): DigBlock`
+- `dig(shape: string, x: f64, y: f64, z: f64, size_x: f64, size_y: f64 = NaN, size_z: f64 = NaN, leaves: string | null = null, force: f64 = NaN, pieces: bool = false, piece_size: f64 = NaN, collectable: bool = false, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN): Dig`
+- `ground_at(x: f64, y: f64, z: f64): GroundAt | null`
+- `find_ground(x: f64, y: f64, z: f64, reach: f64, materials: string): FindGround | null`
+- `clear_terrain(): i32`
+- `terrain_at(x: f64, z: f64): TerrainAt | null`
+- `terrain_range(x0: f64, z0: f64, x1: f64, z1: f64): TerrainRange | null`
+- `terrain_water(x: f64, z: f64): TerrainWater | null`
+- `terrain_colour(material: string): TerrainColour`
+- `set_terrain_colour(material: string, r: f64, g: f64, b: f64): void`
+- `terrain_decoration(): bool`
+- `set_terrain_decoration(on: bool): void`
+- `terrain_grass_length(): f64`
+- `set_terrain_grass_length(length: f64): void`
+- `cut_grass(x: f64, z: f64, size_x: f64, size_z: f64, yaw: f64, height: f64): CutGrass`
+- `cut_grass_circle(x: f64, z: f64, radius: f64, height: f64): CutGrass`
+- `grass_cut_share(x: f64, z: f64, size_x: f64, size_z: f64, yaw: f64, height: f64): GrassCutShare | null`
+- `pick_grass(x: f64, z: f64, reach: f64, stub: f64): PickGrass | null`
+- `grass_cut_at(x: f64, z: f64): f64`
+- `grass_regrowth(): f64`
+- `set_grass_regrowth(rate: f64): void`
+- `find_scenery(x: f64, y: f64, z: f64, radius: f64, index: i32): FindScenery | null`
+- `take_scenery(id: string): TakeScenery | null`
+- `remove_scenery(id: string): bool`
+- `terrain_clearance(x: f64, z: f64, what: string, reach: f64 = NaN): f64`
+- `block_at(x: i32, y: i32, z: i32): i32`
+- `set_block(x: i32, y: i32, z: i32, material: i32): void`
+- `dig_voxel(x: i32, y: i32, z: i32): void`
+- `fill_blocks(x0: i32, y0: i32, z0: i32, x1: i32, y1: i32, z1: i32, material: i32): void`
+- `blast_blocks(x: i32, y: i32, z: i32, radius: i32): void`
+- `pour_ground(x: f64, y: f64, z: f64, material: string, amount: f64): void`
+- `start_slide(x: f64, y: f64, z: f64, radius: f64): void`
+- `dig_out(object: u32): void`
+- `buried(object: u32): bool`
+- `slide_at(x: f64, z: f64): SlideAt | null`
+- `give_effect(object: u32, effect: string, by: u32 = NONE): bool`
+- `end_effect(object: u32, effect: string): bool`
+- `effect(object: u32, effect: string): Effect | null`
+- `damage(object: u32, amount: f64, by: u32 = NONE): i32`
+- `put_back(kind: string | null = null): void`
+- `start_job(name: string, inputs: string | null = null, ticks: f64 = NaN, tag: string | null = null): bool`
+- `job_result(from: f64 = NaN): string | null`
+- `job_error(): string | null`
+- `job_inputs(from: f64 = NaN): string | null`
+- `job_answer(answer: string): void`
+- `find_spot(anchor: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, thing: u32 = NONE, width: f64 = NaN, height: f64 = NaN, depth: f64 = NaN, side: string | null = null, gap: f64 = NaN, reach: f64 = NaN, facing: string | null = null, yaw: f64 = NaN, needs: string | null = null, steepest: f64 = NaN): FindSpot`
+- `stage(director: u32, situation: string, near: u32): string`
+- `cast_ray_material(x: f64, y: f64, z: f64, dx: f64, dy: f64, dz: f64, filter: u32[] | null = null, only: bool = false, water: bool = false): CastRayMaterial | null`
+- `cast_ray_group(x: f64, y: f64, z: f64, dx: f64, dy: f64, dz: f64, filter: u32[] | null = null, only: bool = false, water: bool = false, group: string | null = null): CastRayMaterial | null`
+
+### Cameras and many objects
+
+- `camera_type(player: i32): string`
+- `set_camera_type(player: i32, type: string): void`
+- `camera_cframe(player: i32): CameraCframe`
+- `set_camera_cframe(player: i32, x: f64, y: f64, z: f64, qx: f64, qy: f64, qz: f64, qw: f64): void`
+- `shake_camera(player: i32, strength: f64, seconds: f64, frequency: f64 = NaN): void`
+- `set_pixel_camera(pixels: i32 = i32.MIN_VALUE): void`
+- `camera_field_of_view(player: i32): f64`
+- `set_camera_field_of_view(player: i32, degrees: f64): void`
+- `camera_focus(player: i32): Vec3`
+- `set_camera_focus(player: i32, x: f64, y: f64, z: f64): void`
+- `camera_subject(player: i32): u32`
+- `set_camera_subject(player: i32, object: u32 = NONE): void`
+- `tween_camera(player: i32, part: string, ticks: i32, style: string, direction: string, delay: i32, repeats: i32, reverses: bool, x: f64, y: f64 = NaN, z: f64 = NaN, w: f64 = NaN): void`
+- `tween_camera_stop(player: i32, part: string, pause: bool = false): void`
+- `camera_lighting(player: i32, setting: string): Lighting`
+- `set_camera_lighting(player: i32, setting: string, value: f64, green: f64 = NaN, blue: f64 = NaN): void`
+- `clear_camera_lighting(player: i32, setting: string): void`
+- `photo(name: string, camera: u32, width: i32 = i32.MIN_VALUE, height: i32 = i32.MIN_VALUE): void`
+- `get_many_numbers(objects: u32[], field: string): f64[]`; Luau `get_many(objects, field) -> values, ys?`
+- `get_many_flags(objects: u32[], field: string): bool[]`; Luau `get_many(objects, field) -> values, ys?`
+- `get_many_texts(objects: u32[], field: string): string[]`; Luau `get_many(objects, field) -> values, ys?`
+- `get_many_vectors(objects: u32[], field: string): GetManyVectors`; Luau `get_many(objects, field) -> values, ys?`
+- `set_many_numbers(objects: u32[], field: string, values: f64[]): void`; Luau `set_many(objects, field, values, ys?)`
+- `set_many_flags(objects: u32[], field: string, values: bool[]): void`; Luau `set_many(objects, field, values, ys?)`
+- `set_many_texts(objects: u32[], field: string, values: string[]): void`; Luau `set_many(objects, field, values, ys?)`
+- `set_many_vectors(objects: u32[], field: string, xs: f64[], ys: f64[]): void`; Luau `set_many(objects, field, values, ys?)`
+- `set_many_vector3s(objects: u32[], field: string, xs: f64[], ys: f64[], zs: f64[]): void`; Luau `set_many_values(objects, field, values, b?, c?, d?)`
+- `set_many_colours(objects: u32[], field: string, reds: f64[], greens: f64[], blues: f64[], opacities: f64[]): void`; Luau `set_many_values(objects, field, values, b?, c?, d?)`
+- `positions(objects: u32[]): Positions`
+- `set_positions(objects: u32[], xs: f64[], ys: f64[], zs: f64[] | null = null): void`
+- `velocities(objects: u32[]): Positions`
+- `set_velocities(objects: u32[], xs: f64[], ys: f64[], zs: f64[] | null = null): void`
+- `push_many(objects: u32[], xs: f64[], ys: f64[], zs: f64[] | null = null): void`
+- `spins(objects: u32[]): Positions`
+- `set_spins(objects: u32[], xs: f64[], ys: f64[], zs: f64[]): void`
+- `resting_on(objects: u32[]): f64[]`
+- `drive_many(vehicles: u32[], throttles: f64[] | null = null, steers: f64[] | null = null, brakes: f64[] | null = null, handbrake: bool = false, gears: f64[] | null = null, clutches: f64[] | null = null, boost: bool = false, dives: f64[] | null = null): void`
+- `nearest(x: f64, y: f64, z: f64, reach: f64, component: string | null = null, sight: bool = false, ignore: u32[] | null = null): Nearest | null`
+
+### Video, settings, needs, water and gestures
+
+- `video_frame(name: string, object: u32 = NONE): VideoFrame | null`
+- `set_video_frame(name: string, op: i32, object: u32 = NONE, x: f64 = NaN, video: string | null = null): void`
+- `video_frames(object: u32 = NONE): Sounds`
+- `user_data(object: u32, offset: i32, model: bool = false): UserData | null`
+- `setting(object: u32, key: string, behaviour: string | null = null): string | null`
+- `set_setting(object: u32, key: string, value: f64 = NaN, behaviour: string | null = null): void`
+- `set_setting_text(object: u32, key: string, value: string | null = null, behaviour: string | null = null): void`; Luau `set_setting(object, key, value?, behaviour?)`
+- `set_setting_flag(object: u32, key: string, value: bool, behaviour: string | null = null): void`; Luau `set_setting(object, key, value?, behaviour?)`
+- `material_setting(material: string, key: string): string | null`
+- `set_material_setting(material: string, key: string, value: f64 = NaN): void`
+- `set_material_setting_text(material: string, key: string, value: string | null = null): void`; Luau `set_material_setting(material, key, value?)`
+- `set_material_setting_flag(material: string, key: string, value: bool): void`; Luau `set_material_setting(material, key, value?)`
+- `walker_state(object: u32): string | null`
+- `need(object: u32, need: string): f64`
+- `set_need(object: u32, need: string, level: f64): void`
+- `doing(object: u32): Doing | null`
+- `crowd_tell(does: string, crowd: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, reach: f64 = NaN, seconds: f64 = NaN, spreads: f64 = NaN): void`
+- `crowd_fill(share: f64 = NaN, crowd: u32 = NONE): void`
+- `crowd_hide(crowd: u32, person: i32, back: bool = false): void`
+- `crowd_count(crowd: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, reach: f64 = NaN): CrowdCount`
+- `crowd_near(x: f64, y: f64, z: f64, reach: f64 = NaN, crowd: u32 = NONE): CrowdNear | null`
+- `crowd_person(crowd: u32, person: i32): CrowdPerson | null`
+- `overlap(mode: i32, object: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN, sx: f64 = NaN, sy: f64 = NaN, sz: f64 = NaN): u32[]`
+- `overlap_group(mode: i32, object: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN, sx: f64 = NaN, sy: f64 = NaN, sz: f64 = NaN, group: string | null = null): u32[]`
+- `cast_shape(mode: i32, object: u32 = NONE, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN, sx: f64 = NaN, sy: f64 = NaN, sz: f64 = NaN, dx: f64 = NaN, dy: f64 = NaN, dz: f64 = NaN, filter: u32[] | null = null): CastRayMaterial | null`
+- `cast_shape_group(mode: i32, group: string | null = null, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, qx: f64 = NaN, qy: f64 = NaN, qz: f64 = NaN, qw: f64 = NaN, sx: f64 = NaN, sy: f64 = NaN, sz: f64 = NaN, dx: f64 = NaN, dy: f64 = NaN, dz: f64 = NaN, filter: u32[] | null = null): CastRayMaterial | null`
+- `water_physics(object: u32): WaterPhysics | null`
+- `set_water_physics(object: u32, setting: string, value: f64): void`
+- `set_water_physics_text(object: u32, setting: string, value: string): void`; Luau `set_water_physics(object, setting, value)`
+- `lying_water(terrain: u32, body: string): Water | null`
+- `set_lying_water(terrain: u32, body: string, red: f64, green: f64, blue: f64, transparency: f64, wave_size: f64, wave_speed: f64, foam: f64 = NaN, foam_depth: f64 = NaN, spray: f64 = NaN, foam_life: f64 = NaN): void`
+- `set_sea_state(object: u32, state: f64, seconds: f64 = NaN, spray: f64 = NaN, foam_life: f64 = NaN): void`
+- `set_sea_state_text(object: u32, state: string, seconds: f64 = NaN, spray: f64 = NaN, foam_life: f64 = NaN): void`; Luau `set_sea_state(object, state, seconds?, spray?, foam_life?)`
+- `white_water(object: u32, body: string | null = null): WhiteWater | null`
+- `set_white_water(object: u32, kinds: string, body: string | null = null): void`
+- `put_white_water(kind: string, x: f64, y: f64, z: f64, width: f64, height: f64 = NaN, seconds: f64 = NaN): void`
+- `next_breaking_wave(object: u32, x: f64, z: f64, body: string | null = null): NextBreakingWave | null`
+- `shore_wave_style(object: u32): string | null`
+- `set_shore_wave_style(object: u32, style: string): void`
+- `gesture(object: u32, sign: string, at: u32 = NONE): void`
+- `react(object: u32, word: string, at: u32 = NONE, strength: f64 = NaN): void`
+- `reacting(object: u32): Reacting | null`
+- `look_at(object: u32, target: u32 = NONE, seconds: f64 = NaN, strength: f64 = NaN): void`
+- `look_at_xyz(object: u32, x: f64, y: f64, z: f64, seconds: f64 = NaN, strength: f64 = NaN): void`
+- `walk_toward(character: u32, x: f64, z: f64, speed: f64 = NaN, y: f64 = NaN): f64`
+- `jump(character: u32): bool`
+- `move_character(character: u32, x: f64, y: f64, z: f64, facing_x: f64 = NaN, facing_z: f64 = NaN, crouched: bool = false): bool`
+- `use_object(character: u32, thing: u32): bool`
+
+### Orders, lanes, buildings and held things
+
+- `order(object: u32, order: string, target: u32 = NONE, distance: f64 = NaN, move: string | null = null): void`
+- `order_place(object: u32, order: string, x: f64, y: f64, z: f64, distance: f64 = NaN): void`
+- `order_routine(object: u32, x: f64, y: f64, z: f64, wait: f64 = NaN): void`
+- `order_of(object: u32): OrderOf | null`
+- `demand(from: u32, to: u32, what: string, force: string | null = null): void`
+- `demand_of(object: u32): DemandOf | null`
+- `happen(name: string, by: u32, at: u32 = NONE): void`
+- `speak(object: u32, to: u32, moment: string | null = null): void`
+- `lane_at(x: f64, y: f64, z: f64, dx: f64 = NaN, dy: f64 = NaN, dz: f64 = NaN, reach: f64 = NaN, uses: string | null = null): LaneAt | null`
+- `lane(lane: i32): Lane | null`
+- `lane_point(lane: i32, along: f64): LanePoint | null`
+- `lane_ahead(lane: i32, along: f64, metres: f64, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN, uses: string | null = null): LaneAhead | null`
+- `lane_route(lane: i32, along: f64, x: f64, y: f64, z: f64, uses: string | null = null): LaneRoute | null`
+- `lane_light(lane: i32): LaneLight | null`
+- `pressed_with(object: u32, action: string): string | null`
+- `find_buildings(x: f64, y: f64, z: f64, radius: f64): FindBuildings`
+- `take_building(name: string): TakeScenery | null`
+- `own_building(name: string, object: u32): bool`
+- `give_building(name: string): bool`
+- `street_at(x: f64, y: f64, z: f64): StreetAt | null`
+- `plan_street(points: f64[], settings: string | null = null): PlanStreet`
+- `lay_street(points: f64[], settings: string | null = null): LayStreet`
+- `remove_street(name: string, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN): RemoveStreet`
+- `change_street(name: string, settings: string, x: f64 = NaN, y: f64 = NaN, z: f64 = NaN): RemoveStreet`
+- `ignite(x: f64, y: f64, z: f64, heat: f64 = NaN): bool`
+- `pour(x: f64, y: f64, z: f64, amount: f64 = NaN, heat: f64 = NaN): bool`
+- `shake(x: f64, y: f64, z: f64, strength: f64 = NaN): bool`
+- `strike(x: f64, y: f64, z: f64, strength: f64 = NaN): bool`
+- `bone_world<T>(object: u32, bone: T): CameraCframe | null`
+- `point(object: u32, name: string): Point | null`
+- `point_names(object: u32): string[]`
+- `holder(thing: u32): Holder | null`
+- `holdable(object: u32): bool`
+- `grip(thing: u32): CameraCframe | null`
+- `looked_at(viewer: u32, thing: u32): LookedAt | null`
+- `set_down(holder: u32, thing: u32): Vec3 | null`
+- `underside(thing: u32): f64`
+- `hang(thing: u32, holder: u32, point: string): bool`
+- `unhang(thing: u32): bool`
+- `set_grip(thing: u32, x: f64, y: f64, z: f64, qx: f64, qy: f64, qz: f64, qw: f64): bool`
+- `brain_act(object: u32, senses: f64[]): f64[]`
+- `brain_score(object: u32, measure: string, amount: f64 = NaN): void`
+- `brain_notice(object: u32, list: string, things: f64[]): void`
+- `brain_forget(object: u32): void`
+- `brain_dials(object: u32): BrainDials | null`
+- `show_piece(shape: string, x: f64, y: f64, z: f64, qx: f64, qy: f64, qz: f64, qw: f64, sx: f64, sy: f64, sz: f64, r: f64 = NaN, g: f64 = NaN, b: f64 = NaN): void`
+- `show_sound(group: string, sound: string | null = null): void`
+- `show_sound_input(group: string, input: string, value: f64): void`
+- `event_name(): string`; Luau reads `on_event`'s `name` argument
+- `event_note(): string | null`; Luau reads `on_event`'s last argument

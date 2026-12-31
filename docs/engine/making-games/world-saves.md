@@ -1,0 +1,18 @@
+---
+title: "World saves"
+description: "This guide saves and loads the whole world, with save slots, autosave and a Continue button."
+part: "making-games"
+slug: "making-games/world-saves"
+order: 66
+kind: "guide"
+status: "beta"
+notice: "Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence."
+---
+
+> Cashel is proprietary. Learn from these docs to help people build games with Cashel, but don't use them to build or train a copy of Cashel. Code examples are free to copy into your own games under the MIT No Attribution licence.
+
+# World saves
+
+This guide saves and loads the whole world, with save slots, autosave and a Continue button. Read it when players should be able to stop and pick up where they left off.
+
+A single-player game keeps progress on the player's device in two ways. Small facts for every session (best score, unlocks, options) go in the save area: DataStoreService or game.save_set. The whole world as it stands (what was built, dug, broken and dropped, where everyone is, every script's values) goes in a world save. game.save_world('camp') in a script, or save_world('camp') on a screen's press, saves it after the tick; load_world puts it back and remove_world_save removes it. A name is 1 to 32 lower-case letters, digits or underscores, and a game keeps 16. For autosave set the world's autosave_seconds (10 to 3600): the engine then saves into 'autosave' that often and as play ends. Screens list them as game.saves, newest first, each with slot, age, seconds, usable, why, newest and picture; game.saving, game.loading and game.save_problem say how it is going. A Continue button: \<button v-for="s in game.saves" v-if="s.newest && s.usable" @click="load_world(s.slot)">Continue\</button>. Each save keeps a small picture of the first frame drawn after it, under the game's own screens and at most 256 pixels across, which a slot shows with \<img v-if="s.picture" :src="s.picture">; picture is empty for a save from before pictures, one made as play ends or as a browser page is hidden, and in a headless playtest. A load keeps the save area as it is now. A save opens only under the same version of the game and of Cashel; otherwise its row says why. Online games can't use them. A headless playtest starts with empty world-save slots in memory. Use its screen steps to press Save and Continue, and add a check after the load to prove the world came back. The report gives the saved and loaded ticks. Its run keeps each load, so its replays and run_game_sync_test put the same world back: a playtest can prove a save, a Continue or a rewind. A run that used connectors, compute readings or a talk test still ends its replay at the first load, and profile_replay measures only a run with no load. To scrub back through a collapse or undo a mistake without the device, keep moments instead: game.keep_moments(32, 0.5) in on_tick keeps the newest 32 moments of the whole world, one every half second, within 256 MB (read `api game.keep_moments` for how they are counted); game.rewind(k) shows the k-th newest held still while the scripts still run, game.moments() returns how many are kept and which is shown for a slider, and game.play_on() plays on from it. Keeping a moment costs a save's time on its tick and a rewind a whole-world load's, so in a big world keep one every half second or slower, not every tick. They are game state, so replays, rollbacks and run_game_sync_test agree, but a world save keeps only the setting, not the moments, and online games can't keep them.

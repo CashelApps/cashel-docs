@@ -1,0 +1,47 @@
+{
+  "availability": "Cashel Studio has no public download yet. This table describes the build in testing. Check what the builder’s version offers before suggesting an edit.",
+  "projects": [
+    {
+      "game": "Cashel Engine, or Godot 4.5 or newer",
+      "works": "Change objects, animations, numbers and code by hand. Play it, test it and undo.",
+      "planned": "In Cashel Engine, paint 2D tiles and move menus and buttons by hand.",
+      "start": "**Cashel Engine or Godot.** Open the project folder. Use the Godot version that saved the project. Stop play, change an object and play again. Use **Undo** to put it back."
+    },
+    {
+      "game": "three.js or Babylon.js, set up with Vite or started in the Studio",
+      "works": "Change numbers, sounds and code by hand. In three.js, also move simple objects and change saved animations. Play it, test it and undo.",
+      "planned": "Open projects that are set up in other ways.",
+      "start": "**three.js or Babylon.js.** Open the project folder with its dependencies installed. Stop the game, change a line in **Scripts**, press **Save** and play again."
+    },
+    {
+      "game": "Bevy 0.19 or 0.20",
+      "works": "Change code by hand. Play it, test it and undo.",
+      "planned": "Sliders for numbers such as speed and health.",
+      "start": "**Bevy 0.19 or 0.20.** Open the project folder, choose the game and check the Cargo command before allowing the build. Change the code in **Scripts** and play again to rebuild."
+    },
+    {
+      "game": "C++ with Make or CMake, Python with a `main.py`, LÖVE, Rust, Go, C#, Swift or Zig",
+      "works": "Build it, play it and undo. You need that language's own tools installed.",
+      "planned": "Change code, pictures, sounds and models by hand, with the same sliders.",
+      "start": "**A local game.** Choose **Open folder → Choose local folder**. Check the program and build step before approving either. After a change, run a Python game again. For C++, C#, Go or Rust, choose **Rebuild and play**."
+    },
+    {
+      "game": "One web page with all of its files beside it",
+      "works": "Play it.",
+      "planned": "Change it by hand and undo.",
+      "start": "**A web page.** Choose **Open folder → HTML game** and pick the folder with the page and its files. The Studio can only play it. Keep editing in the original tools."
+    },
+    {
+      "game": "Phaser, PixiJS or KAPLAY set up with Vite, or a page that loads its library from the internet",
+      "works": "Nothing yet.",
+      "planned": "Open it, play it and change it by hand.",
+      "start": "**A web project the Studio cannot open.** Use the project’s usual development server and browser. Keep the existing setup while work on these projects continues."
+    }
+  ],
+  "connector": {
+    "game": "[An engine of the builder’s own](https://docs.cashel.io/studio/engines/connect/)",
+    "works": "The builder or their agent can write a connection. Its tools determine what the builder can change.",
+    "planned": "—",
+    "start": "**A custom engine.** Choose **New game → Custom engine**. Follow [Connect an engine step by step](https://docs.cashel.io/studio/engines/connect/) to add the program or ask an agent to write a connection. Review the connection before allowing it to run."
+  }
+}

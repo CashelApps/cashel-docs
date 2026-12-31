@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cashel-docs": {
+      "type": "http",
+      "url": "https://docs.cashel.io/mcp"
+    }
+  }
+}

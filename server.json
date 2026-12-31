@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.cashel/docs",
+  "title": "Cashel Engine and Studio docs",
+  "description": "Read-only search over the Cashel Engine and Cashel Studio docs, with no account or key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://docs.cashel.io/studio/your-ai/docs-tool/",
+  "repository": {
+    "url": "https://github.com/CashelApps/cashel-docs",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://docs.cashel.io/mcp"
+    }
+  ]
+}
